@@ -1,0 +1,49 @@
+n3-suite — 许可与第三方组件
+============================
+
+本仓库整体按 **GNU Affero General Public License v3.0（AGPL-3.0）** 发布，全文见 LICENSE。
+
+为什么是 AGPL：仓库分发了 E420Z 的设备端 mod 二进制（`n3mods.so` / `n3videoout.so`），
+AGPL 要求组合作品整体同许可、并提供对应源码。所以：
+
+* 对应源码已一并收录：`vendor/n3-b-mini/third_party/e420z/src/`
+  （`modloader/n3mods.c`、`mods/h264/videoout.c` 及 OMX 头、构建脚本）
+* 你若分发本仓库、其修改版，或把它作为网络服务提供，需要：
+  保留本 NOTICE 与 LICENSE、整体继续用 AGPL-3.0、并提供你自己的修改源码。
+
+署名要求（AGPL-3.0 §7，来自上游 NOTICE）
+---------------------------------------
+本项目基于 **E420Z / N3 ROOT**：
+    https://github.com/E420Z/DJI-GOGGLE-N3-ADB-ROOT-SHELL-APP
+
+分发或提供网络服务时，必须保留本 NOTICE 与 LICENSE，并在 README / 文档 / 关于页
+明确署名 "E420Z / N3 ROOT" 并给出上述链接。这不削弱 AGPL 的 copyleft 与源码义务。
+
+第三方组件（各自许可，均与 AGPL-3.0 兼容）
+------------------------------------------
+1. vendor/n3-b-mini/                          MIT
+   见 vendor/n3-b-mini/LICENSE 与它自己的 NOTICE（上游维护，未改动）
+2. vendor/n3-b-mini/tools/opendji_duml/       MIT（OpenDJI，Copyright (c) 2026 LAP87）
+   许可文本：tools/opendji_duml/LICENSE-OpenDJI.txt
+3. vendor/n3-b-mini/tools/libusb0.dll         libusb-win32 1.2.6.0 x64，LGPL-3.0
+   （Copyright 2002-2009 S. Meyer; 2010 T. Robinson）
+   许可文本：licenses/libusb-win32-LGPL-3.0.txt
+   我们以 ctypes 动态加载、未修改该 DLL；你可以直接替换同名文件，源码见
+   <https://sourceforge.net/projects/libusb-win32/>（详见 licenses/README.md）
+4. vendor/n3-b-mini/third_party/e420z/        AGPL-3.0（E420Z / N3 ROOT）
+   ├ payloads/n3mods.so, n3videoout.so        设备端二进制
+   └ src/                                     上述二进制的对应源码
+5. natartos（in-goggles mod framework）       AGPL-3.0
+   见 vendor/n3-b-mini/third_party/e420z/licenses/NATARTOS-AGPL-3.0.txt
+6. Khronos OpenMAX IL headers                 见 .../e420z/THIRD-PARTY-NOTICES.md
+7. 上游文档与 README                          见 .../e420z/README.md 与 docs/VIDEO-OUT.md
+
+商标
+----
+DJI、Goggles、O4 及相关标识是 DJI 的商标。本项目为独立研究项目，与 DJI 无隶属关系，
+也未获其背书。
+
+免责声明
+--------
+仅用于**你自己拥有的设备**的互操作研究。改 /vendor、起 root shell、跑 RCE 都有风险，
+可能损坏设备或失去保修；4444 是无认证 root shell，用完请重启眼镜。风险自负。

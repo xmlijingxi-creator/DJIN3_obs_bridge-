@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# 抓下来的码流/录像
+*.h264
+*.mp4
+*.rgb
+*.log
+
+# RCE 请求应答原文（每次运行都会写；需要留证时手动 git add -f）
+logs/rce/*
+!logs/rce/.gitkeep
+
+# 系统
+Thumbs.db
+desktop.ini

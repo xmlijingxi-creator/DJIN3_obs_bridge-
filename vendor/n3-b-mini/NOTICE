@@ -1,0 +1,60 @@
+# NOTICE — DJI_N3 第三方来源、许可与免责声明
+
+本文件覆盖仓库 `F:\DJI_N3` 内的代码、脚本与文档副本。本文最后更新：2026-12-09。
+如某项许可与上游发行包/仓库中的原文冲突，以**上游原文**为准。
+
+## 1. 本仓库原创部分
+
+本仓库原创的脚本、文档与工程文件采用 **MIT License**，完整文本见根目录
+`LICENSE`，版权行：`Copyright (c) 2026 DJI_N3 project contributors`。
+
+## 2. `tools/opendji_duml/`
+
+vendored 自 [LAP87/OpenDJI](https://github.com/LAP87/OpenDJI)（MIT License，
+Copyright (c) 2026 LAP87）。许可原文随代码保存在
+`tools/opendji_duml/LICENSE-OpenDJI.txt`。本目录内容按上游原样保留，未修改。
+
+## 3. `tools/opendji_duml/exp_blackbox_rce.py`
+
+该文件是 OpenDJI 版本的重实现，同时复现了
+[E420Z/DJI-GOGGLE-N3-ADB-ROOT-SHELL-APP](https://github.com/E420Z/DJI-GOGGLE-N3-ADB-ROOT-SHELL-APP)
+公开披露的漏洞路径。**该上游仓库声明为 AGPL-3.0**。若二次分发或改动其代码，
+需遵守 AGPL-3.0 的相应义务；本仓库不包含其原始源码，使用前请自行核对上游仓库
+的最新许可与声明。
+
+## 4. `tools/dji_proto.py`、`tools/udpprobe.py`、`tools/n3-check.py` 的 48 字节握手常量
+
+握手包常量来自 [knpuma/goggle-3-liveview](https://github.com/knpuma/goggle-3-liveview)
+（MIT License）。该常量在 `tools/dji_proto.py` 中集中定义（`HANDSHAKE_TEMPLATE`
+与 `handshake()`），`udpprobe.py`/`n3-check.py` 从该模块复用；字节常量保持与上游一致。
+该上游工具针对 Goggles 3，N3 上的适用性见项目文档（V2 待复测）。
+
+## 5. `sources/PROTOCOL_third-eye_partial.md`
+
+来自 [wllm-rbnt/third-eye](https://github.com/wllm-rbnt/third-eye) 的
+`PROTOCOL.md`（MIT License，Copyright (c) 2026 William Robinet
+`<willim@mrobi.net>`）。本副本是部分副本（72,225 / 72,488 字节），文件头已注明
+来源、许可与缺尾说明。
+
+## 6. `tools/libusb0.dll`
+
+- 组件：**libusb-win32 1.2.6.0 x64**（`libusb0.dll`）
+- 许可：**LGPL-3.0**（以发行包内附带的许可文本为准）
+- 本机实算 SHA-256（2026-12-09，`certutil -hashfile libusb0.dll SHA256`）：
+  `d2c16bd7c7fb2344408259fd083c8fdbeda3b096b8c9d07e48848e99fc2c3743`
+- 来源说明：本机已安装的 libusb-win32 运行时（旧版 `tools/README.md` 记录为从
+  `C:\Windows\System32\libusb0_device.dll` 复制），**不是本项目产物**。
+- 再分发该 DLL 时需遵守 LGPL-3.0（含许可文本、源码获取途径等义务）；
+  本项目不对其做任何修改。
+
+## 7. 免责声明
+
+本项目仅用于**自有设备**的互操作研究、协议学习与排障记录，与 DJI 无隶属关系，
+未获 DJI 授权或背书；DJI、Goggles 等名称/商标归其权利人所有。
+
+- 固件降级、root、修改设备状态可能影响**保修**，并可能影响设备的**飞行安全**
+  与法规合规性；操作风险自负，请先阅读 `07-风险与恢复.md` 并做好回滚准备。
+- 本仓库**不包含任何 DJI 固件、密钥、证书或受版权保护的专有二进制**；
+  仓库中的第三方文档副本与 DLL 均按上文标注的来源与许可使用。
+- 仓库内容按"现状"提供，不附带任何明示或默示担保；因使用本仓库造成的设备
+  损坏、数据丢失或其他损失，作者与贡献者不承担责任。

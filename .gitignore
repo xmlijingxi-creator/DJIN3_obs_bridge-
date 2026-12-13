@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+.selftest-tmp/
+
+# TUI 运行期状态与日志（本机相关）
+.state/
+logs/
+docs/frames/
+
+# 录制/抓包产物
+*.h264
+*.mp4
+*.rgb
+
+# 按 F 自动下载的便携版 ffmpeg（约 200 MB，不进仓库）
+vendor/n3-b-mini/third_party/ffmpeg/
+
+# 本机快照（含主机名/实例 ID，按需生成，不建议提交）
+docs/usb-driver-*.md
+
+# 打包产物（可随时重建）
+release/build/
+release/dist/
+release/.testtmp/
+
+# 系统
+Thumbs.db
+desktop.ini
+.DS_Store

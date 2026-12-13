@@ -1,0 +1,16 @@
+# 统一换行，避免 Windows/Linux 之间来回改
+* text=auto eol=lf
+
+# 批处理必须是 CRLF，否则老 cmd 可能出问题
+*.bat text eol=crlf
+
+# 二进制：不要让 git 做任何转换，也不要统计为文本
+*.so   binary
+*.dll  binary
+*.h264 binary
+*.mp4  binary
+*.png  binary
+*.jpg  binary
+
+# 这些是生成的，不参与 diff 统计
+docs/frames/** linguist-generated=true

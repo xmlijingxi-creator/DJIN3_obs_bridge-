@@ -1,0 +1,35 @@
+# 按键脚本样例：
+#   python -m n3tui --script docs\keys.txt --snapshot docs\frames
+#
+# 一行一个 token（也可以一行多个），# 开头是注释。
+# token：up/down/left/right/pgup/pgdn/home/end/enter/esc/tab/backspace，
+#        或 char:x，或单个字符（如 5 / q）。
+#
+# 离屏/脚本模式一律禁止真实执行（护栏会拦下并提示），所以这个脚本可以放心跑：
+
+# 1) 直接按 6（起中继）：离屏会被护栏拦下
+6
+esc
+
+# 2) OBS 地址页翻一页
+o
+pgdn
+esc
+
+# 3) 帮助页翻两页
+t
+pgdn
+pgdn
+esc
+
+# 4) root 命令台：输入 id 回车（同样被护栏拦下，验证输入编辑）
+8
+char:i
+char:d
+enter
+backspace
+esc
+
+# 5) 再回 OBS 页看一眼，然后退出
+7
+q
