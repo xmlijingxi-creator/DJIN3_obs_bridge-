@@ -1,5 +1,22 @@
 # n3-suite
 
+**English** — A terminal console for **DJI Goggles N3 → OBS**. It reads the **already-encoded**
+H.264 stream off the goggles over USB/RNDIS (`TCP 5571`) and hands it to OBS as
+`udp://127.0.0.1:5000` (`mpegts`), so no second encoder is started. A pure-stdlib Python TUI
+drives the upstream `n3-b-mini` tooling step by step (deploy mod → root shell → relay) and
+prints a definite verdict for every step instead of a wall of logs.
+
+- **Platform** — Windows x64 + 64-bit Python 3.10+. The UI also renders off-screen
+  (`--snapshot`) on macOS/Linux, which is how layout changes get reviewed.
+- **License** — AGPL-3.0-or-later. Redistributing a binary requires shipping the
+  corresponding sources in `vendor/n3-b-mini/third_party/e420z/src/`; see [NOTICE](NOTICE).
+- **Scope** — your own hardware only. The RCE → root → `/vendor` path described here is not
+  for third-party devices and exposes an unauthenticated shell on the local link; read
+  [SECURITY.md](SECURITY.md) before running anything.
+- **Docs** — written in Chinese; code, CLI and commit messages are English.
+
+---
+
 DJI Goggles N3 → OBS 的终端控制台。**读眼镜已编码的码流**（不开第二个编码器），端口固定 **5571**。
 
 ```
@@ -19,7 +36,7 @@ vendor/n3-b-mini/ 设备端工具集（上游 MIT）
     payloads/       n3mods.so  n3videoout.so
     src/            上面两个 .so 的对应源码（AGPL 要求）
 devtools/          check_chain.py（端到端只读巡检）、usb_report.py（导出驱动状态）
-docs/              tui.md（手册）、keys.txt（按键脚本）、COMPLIANCE.md（合规对照）
+docs/              tui.md（手册）、keymap-script.txt（按键脚本）、COMPLIANCE.md（合规对照）
 release/           build.py / launcher.py（打包成免安装 zip）
 ```
 

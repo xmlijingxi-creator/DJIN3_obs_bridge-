@@ -1,5 +1,5 @@
-# 按键脚本样例：
-#   python -m n3tui --script docs\keys.txt --snapshot docs\frames
+# 按键脚本样例（不是密钥文件；这是给 --script 用的按键序列）：
+#   python -m n3tui --script docs\keymap-script.txt --snapshot docs\frames
 #
 # 一行一个 token（也可以一行多个），# 开头是注释。
 # token：up/down/left/right/pgup/pgdn/home/end/enter/esc/tab/backspace，

@@ -15,6 +15,9 @@
 
 ## 报告
 
+- **安全问题（漏洞 / 误用风险）**：请走本仓库的 **Security → Report a vulnerability**
+  （GitHub Private vulnerability reporting），不要开公开 issue。48 小时内会有人看。
+  没有可用通道时，开一个不含细节的 issue 说"有安全问题，需要私下渠道"即可。
 - 本项目 bug：提 issue，附 `logs\crash-*.log`（先删掉路径里的用户名）。
 - 上游漏洞：报给 `n3-b-mini` / E420Z，见 `NOTICE` 链接。
 - 别贴设备序列号、完整 IP、抓包里的密钥。
