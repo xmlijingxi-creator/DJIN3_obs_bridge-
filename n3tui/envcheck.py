@@ -492,7 +492,7 @@ def _which_ffmpeg() -> str | None:
 
 
 def _existing_ffmpeg(tools_dir: Path | None) -> str | None:
-    """统一走 probe.resolve_ffmpeg —— 与离线自检、状态条完全同一条路径。"""
+    """统一走 probe.resolve_ffmpeg —— 与状态条完全同一条路径。"""
     from . import probe
 
     hit, _source = probe.resolve_ffmpeg(tools_dir)

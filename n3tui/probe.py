@@ -200,7 +200,7 @@ def reset_exe_cache(tools: Path | None) -> None:
 def resolve_ffmpeg(tools: Path | None) -> tuple[str | None, str]:
     """找 ffmpeg 的**唯一**入口，返回 (路径, 来源)。
 
-    环境准备和离线自检必须走同一个函数——否则会出现"这边找得到、那边找不到"。
+    环境准备和状态条必须走同一个函数——否则会出现"这边找得到、那边找不到"。
     顺序：
       1. n3env（N3_FFMPEG → PATH → 仓库内 → imageio → 常见目录 → winget）
       2. 注册表 PATH 里的目录（进程 PATH 可能是旧快照，装完没重开终端就看不到）

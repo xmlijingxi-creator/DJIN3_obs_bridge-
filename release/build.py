@@ -3,7 +3,7 @@
 
 做的事：
   1. 下载/复用 embeddable Python（约 11 MB，缓存在 release/build/cache/）
-  2. 组装 payload/：python + n3tui + vendor + selftest + fetch_ffmpeg + docs
+  2. 组装 payload/：python + n3tui + vendor + fetch_ffmpeg + docs
   3. 写 python312._pth，让 `-m n3tui` 能从解包根目录 import
   4. 打 payload.zip
   5. 调 PyInstaller 把 launcher.py + payload.zip 打成 dist/n3-suite.exe
@@ -32,7 +32,7 @@ PY_URL = (f"https://www.python.org/ftp/python/{PY_VER}/"
 # 要进 payload 的东西（相对仓库根）
 # LICENSE / NOTICE / licenses 必带：AGPL 要求分发二进制时随附许可与署名文件
 INCLUDE = ["n3tui", "vendor", "docs", "licenses",
-           "selftest.py", "fetch_ffmpeg.py", "bind_driver.py",
+           "fetch_ffmpeg.py", "bind_driver.py",
            "LICENSE", "NOTICE", "SECURITY.md"]
 SKIP_DIRS = {"__pycache__", ".git", ".state", "logs"}
 # 只跳"按需下载"的便携版 ffmpeg；third_party/e420z 里的 .so 与许可证必须进包

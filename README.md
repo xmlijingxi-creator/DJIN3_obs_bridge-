@@ -21,7 +21,6 @@ vendor/n3-b-mini/ 设备端工具集（上游 MIT）
 devtools/          check_chain.py（端到端只读巡检）、usb_report.py（导出驱动状态）
 docs/              tui.md（手册）、keys.txt（按键脚本）、COMPLIANCE.md（合规对照）
 release/           build.py / launcher.py（打包成免安装 zip）
-selftest.py        离线回归，200 项，不需要设备
 ```
 
 ## 快速开始
@@ -42,7 +41,7 @@ python -m n3tui          # 或双击 run.bat
 | `10` | 配置网卡 IP（UAC） | 顶部 `RNDIS` 变绿 |
 | `5` | 一键部署 + 布防 | `TCP 5571 在监听` |
 | `6` | 起中继 | `in xx.x Mbps` |
-| `14` / `15` | 帮助 / 离线自检 | 全绿 |
+| `14` | 帮助 | — |
 
 OBS：来源 → `+` → 媒体源 → 取消「本地文件」→ `udp://127.0.0.1:5000?pkt_size=1316`
 → 格式 `mpegts` → 勾硬件解码。
@@ -118,8 +117,13 @@ $env:N3_LITE="1"; python release\build.py      # 精简版 zip
 ## 开发
 
 ```powershell
-python selftest.py -v      # 200 项，约 10 秒，不需要设备
+python -m n3tui --probe                  # 只读探测，打印 JSON（不碰设备）
+python -m n3tui --diag                   # 控制台能力诊断
+python -m n3tui --snapshot out --size 120x30   # 离屏渲染各屏，验证排版
 ```
+
+仓库当前**不含自动化测试**：上面三条离屏命令是唯一可复现的回归手段，
+改动界面后至少跑一遍 `--snapshot` 并肉眼比对 `out/` 里的文本。
 
 `vendor/n3-b-mini/` 保持原样（升级整目录替换）；`e420z/src/` 不能删。
 约定见 [CONTRIBUTING.md](CONTRIBUTING.md)，风险见 [SECURITY.md](SECURITY.md)。

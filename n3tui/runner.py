@@ -110,13 +110,13 @@ def start(item_id: str, label: str, script: str, args: list[str],
             job.log_path = None
 
     # 只有显式 dry（或既没 cwd 又给的是相对脚本名）才走演练；
-    # 绝对路径脚本（如 TUI 自己的 selftest.py）即使没有 tools 目录也能真跑。
+    # 绝对路径脚本即使没有 tools 目录也能真跑。
     if dry or (tools_dir is None and not Path(script).is_absolute()):
         _run_dry(job)
         return job
 
     python = sys.executable
-    # script 可以是 tools 目录里的相对名，也可以是绝对路径（比如 TUI 自己的 selftest.py）
+    # script 可以是 tools 目录里的相对名，也可以是绝对路径
     target = script if Path(script).is_absolute() else str(Path(tools_dir) / script)
     cwd = Path(tools_dir) if tools_dir is not None else Path(target).parent
     full = [python, "-u", target] + list(args)

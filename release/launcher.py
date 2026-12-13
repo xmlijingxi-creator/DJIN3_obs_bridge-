@@ -5,7 +5,7 @@
 冻结后 sys.executable 会指向 exe 自己，subprocess 就全废了。
 所以这里的做法是：
 
-    exe = 外壳 + payload.zip（embeddable Python + n3tui + vendor + selftest）
+    exe = 外壳 + payload.zip（embeddable Python + n3tui + vendor）
     首次运行：解包到 %LOCALAPPDATA%\\n3-suite\\<版本>\\
     之后：用解包里那份 python.exe 跑 `-m n3tui`，参数原样透传
 

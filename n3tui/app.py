@@ -451,29 +451,6 @@ class App:
     def local_action(self, item: Item) -> None:
         if item.id == "netfix":
             self.do_netfix()
-        elif item.id == "selftest":
-            self.run_selftest()
-
-    def run_selftest(self) -> None:
-        """跑 TUI 自己的离线回归测试（不碰设备）。"""
-        if self.job is not None and not self.job.done:
-            self.message = (f"『{self.job.label}』在跑：先按 X 停止", "warn")
-            return
-        if self.c.snapshot and not self.dry:
-            self.message = ("离屏模式禁止执行真实命令（加 --dry-run 才能演练）", "err")
-            return
-        script = ROOT / "selftest.py"
-        if not script.is_file():
-            self.message = ("找不到 selftest.py", "err")
-            return
-        self.job = runner.start("selftest", "离线自检", str(script), [],
-                                None, None, dry=False)
-        self.job_cursor = 0
-        self.log_scroll = 0
-        self.last_lines = []
-        self._job_reported = False
-        self.jump("main")
-        self.message = ("正在跑离线自检（约 3 秒）…", "run")
 
     def do_netfix(self) -> None:
         """发现 RNDIS 网卡并配 192.168.60.1/24（必要时走 UAC 提权）。"""

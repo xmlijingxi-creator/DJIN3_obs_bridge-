@@ -3,7 +3,7 @@ n3-suite — 整体按 GNU Affero General Public License v3.0 发布
 
 Copyright (C) 2026 n3-suite contributors
 
-本仓库中由本项目原创的部分（n3tui/、selftest.py、devtools/、release/、docs/、README 等）
+本仓库中由本项目原创的部分（n3tui/、devtools/、release/、docs/、README 等）
 按 GNU Affero General Public License 第 3 版（或你选择的任何更新版本）发布。
 
     This program is free software: you can redistribute it and/or modify

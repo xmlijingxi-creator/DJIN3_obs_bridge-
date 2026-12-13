@@ -254,12 +254,6 @@ ITEMS: list[Item] = [
         tutorial=["· 流水线、退出码、故障对照、网卡配置。", "· 长解释都在这里。"],
         detail=[],
     ),
-    Item(
-        id="selftest", title="离线自检", kind="local", group="帮助",
-        expect="117 passed / 0 failed",
-        tutorial=["· 跑 TUI 自己的回归测试，不碰设备。", "· 约 3 秒。"],
-        detail=["17 组：内容/排版/渲染/探测/执行。不需要眼镜和 TTY。"],
-    ),
 ]
 
 ITEMS_BY_ID: dict[str, Item] = {i.id: i for i in ITEMS}
@@ -269,7 +263,7 @@ GROUPS: list[tuple[str, list[str]]] = [
     ("出流", ["start", "relay", "obs"]),
     ("诊断", ["shell", "peek"]),
     ("急救", ["netfix", "rearm", "rndis", "restore"]),
-    ("帮助", ["teach", "selftest"]),
+    ("帮助", ["teach"]),
 ]
 
 

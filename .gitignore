@@ -1,7 +1,6 @@
 # Python
 __pycache__/
 *.py[cod]
-.selftest-tmp/
 
 # TUI 运行期状态与日志（本机相关）
 .state/

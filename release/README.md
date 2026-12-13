@@ -56,7 +56,7 @@ D:\tools\n3-suite\n3-suite.exe          # 或双击 启动.bat
 | `n3tui/`、`vendor/`（含 `.so` **与对应源码** `e420z/src/`） | ffmpeg（TUI 里按 `F` 下，约 197 MB） |
 | embeddable Python 3.12 x64 | libusb-win32 驱动（Zadig/inf-wizard 绑） |
 | `LICENSE` / `NOTICE` / `licenses/`（zip 顶层可见） | `.state/` / `logs/`（首次运行自建） |
-| `selftest.py` / `fetch_ffmpeg.py` / `bind_driver.py` | |
+| `fetch_ffmpeg.py` / `bind_driver.py` | |
 
 ## 排障
 

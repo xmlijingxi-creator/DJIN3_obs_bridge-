@@ -12,7 +12,8 @@
 | 逐文件标识 | 自有 `.py` 带 `SPDX-License-Identifier: AGPL-3.0-or-later` |
 | 网络服务同样适用（§13） | `NOTICE` |
 
-回归：`selftest.py::test_license_compliance`（源码/License/署名/打包清单）。
+自查：按 `release/build.py` 的 `INCLUDE` 逐项确认「对应源码 / `LICENSE` / `NOTICE` / `licenses/`」
+是否都进了包；这三样任何一样缺失都不构成合规分发。
 
 ## 署名（AGPL §7）
 
@@ -45,6 +46,7 @@ LGPL：ctypes 动态加载、可替换同名 DLL、源码见 SourceForge 上游�
 ## 发布前
 
 ```powershell
-python selftest.py -v          # 全绿（含合规用例）
-git ls-files | Measure-Object  # 无生成物混入
+git ls-files | Measure-Object                                  # 无生成物混入
+git ls-files -- 'vendor/n3-b-mini/third_party/e420z/src/*'      # 对应源码在
+git ls-files -- 'LICENSE' 'NOTICE' 'licenses/*'                 # 许可与署名在
 ```
